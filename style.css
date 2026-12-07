@@ -98,6 +98,15 @@ h2 { font-size: 1rem; font-weight: 650; margin: 0; }
 .t-late { border: 1px solid var(--alert); color: var(--alert); padding: 1px 7px; }
 .t-todo { background: var(--surface); color: var(--ink-2); }
 .pdf { font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gray-2); }
+.upload { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.up-btn {
+  font: inherit; font-size: .8rem; font-weight: 600; color: var(--ink); background: #fff;
+  border: 1px solid var(--ink); border-radius: 6px; padding: 6px 12px; cursor: pointer;
+}
+.up-btn:active { background: var(--surface); }
+.up-btn:disabled { color: var(--gray-2); border-color: var(--gray-2); cursor: default; }
+.up-btn[hidden] { display: none; }
+.up-info { font-size: .75rem; color: var(--gray); font-variant-numeric: tabular-nums; }
 .cmt { margin: 9px 0 0; padding: 2px 0 2px 10px; border-left: 2px solid var(--ink); font-size: .82rem; color: var(--ink-2); }
 .cmt b { color: var(--ink); font-weight: 650; margin-right: 6px; }
 

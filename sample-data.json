@@ -54,6 +54,7 @@
       "pdf": "",
       "due": "2026-12-05",
       "checked": "2026-12-04",
+      "photos": 0,
       "confirmed": "2026-12-05",
       "comment": "근거 잘 찾았어!"
     },
@@ -63,6 +64,7 @@
       "pdf": "",
       "due": "2026-12-06",
       "checked": "2026-12-06",
+      "photos": 0,
       "confirmed": "2026-12-07",
       "comment": "8번 같이 보자"
     },
@@ -72,6 +74,7 @@
       "pdf": "",
       "due": "2026-12-06",
       "checked": "",
+      "photos": 0,
       "confirmed": "",
       "comment": ""
     },
@@ -81,6 +84,7 @@
       "pdf": "",
       "due": "2026-12-10",
       "checked": "2026-12-06",
+      "photos": 0,
       "confirmed": "",
       "comment": ""
     },
@@ -90,6 +94,7 @@
       "pdf": "",
       "due": "2026-12-12",
       "checked": "",
+      "photos": 0,
       "confirmed": "",
       "comment": ""
     }
@@ -101,6 +106,7 @@
       "pdf": "",
       "due": "2026-11-28",
       "checked": "2026-11-28",
+      "photos": 0,
       "confirmed": "2026-11-29",
       "comment": "3·5번 같이 보자"
     },
@@ -110,6 +116,7 @@
       "pdf": "",
       "due": "2026-11-28",
       "checked": "",
+      "photos": 0,
       "confirmed": "2026-11-29",
       "comment": "다음엔 꼭 해 오기!"
     },
@@ -119,6 +126,7 @@
       "pdf": "",
       "due": "2026-11-21",
       "checked": "2026-11-20",
+      "photos": 0,
       "confirmed": "2026-11-22",
       "comment": "꼼꼼하게 잘했어!"
     }

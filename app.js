@@ -147,15 +147,36 @@
         meta.appendChild(a);
       }
       body.appendChild(meta);
+
+      // 사진 올리기 (이번 숙제에서만, 선생님 확인 전까지)
+      var up = el('div', 'upload');
+      var file = el('input');
+      file.type = 'file';
+      file.accept = 'image/*';
+      file.multiple = true;
+      file.hidden = true;
+      var upBtn = el('button', 'up-btn', '사진 올리기');
+      upBtn.type = 'button';
+      var upInfo = el('span', 'up-info');
+      upBtn.onclick = function () { file.click(); };
+      up.appendChild(file);
+      up.appendChild(upBtn);
+      up.appendChild(upInfo);
+      if (editable) body.appendChild(up);
+
       var cmt = el('p', 'cmt');
       body.appendChild(cmt);
       row.appendChild(body);
       li.appendChild(row);
 
+      var uploading = false;
       function paint() {
         var due = parseDay(h.due), chk = parseDay(h.checked), conf = parseDay(h.confirmed);
         cb.checked = !!chk;
-        cb.disabled = !editable || !!conf;
+        cb.disabled = !editable || !!conf || uploading;
+        upBtn.hidden = !!conf;
+        upBtn.disabled = uploading;
+        if (!uploading) upInfo.textContent = h.photos ? '사진 ' + h.photos + '장 올림' : '';
         li.className = conf ? 'confirmed' : chk ? 'submitted' : (due && daysUntil(due) < 0 ? 'late' : '');
         if (conf) {
           pill.className = 'tag t-ok';
@@ -175,6 +196,42 @@
         if (h.comment) { cmt.appendChild(el('b', null, '선생님')); cmt.appendChild(document.createTextNode(h.comment)); }
       }
       paint();
+
+      file.onchange = function () {
+        var files = Array.prototype.slice.call(file.files || []);
+        file.value = '';
+        if (!files.length) return;
+        $('#hw-msg').textContent = '';
+        uploading = true;
+        paint();
+        var i = 0;
+        (function next() {
+          if (i >= files.length) { uploading = false; paint(); updateCount(); return; }
+          upInfo.textContent = '올리는 중 ' + (i + 1) + '/' + files.length + '…';
+          shrink(files[i])
+            .then(function (b64) {
+              if (DEMO) return { ok: true, photos: (h.photos || 0) + 1, checked: h.checked || fmt(today()) };
+              return fetch(SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'photo', title: h.title, due: h.due, data: b64, last: i === files.length - 1 }),
+              }).then(function (r) { return r.json(); });
+            })
+            .then(function (res) {
+              if (!res.ok) throw new Error(res.error || '올리기 실패');
+              h.photos = res.photos;
+              h.checked = res.checked;
+              i++;
+              next();
+            })
+            .catch(function (err) {
+              uploading = false;
+              paint();
+              updateCount();
+              $('#hw-msg').textContent = (i ? i + '장은 올렸고, ' : '') + '사진을 올리지 못했어요. 다시 시도해 주세요. (' + err.message + ')';
+            });
+        })();
+      };
 
       cb.onchange = function () {
         var want = cb.checked, before = h.checked;
@@ -202,6 +259,29 @@
           .then(function () { paint(); updateCount(); });
       };
       box.appendChild(li);
+    });
+  }
+
+  /* ───── 사진 줄이기: 긴 변 1600px JPEG (폰 사진 3~5MB → 약 0.3~0.5MB) ───── */
+  function shrink(f) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(f);
+      var img = new Image();
+      img.onload = function () {
+        var max = 1600, w = img.naturalWidth, h = img.naturalHeight;
+        var k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas');
+        c.width = Math.round(w * k);
+        c.height = Math.round(h * k);
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/jpeg', 0.82).split(',')[1]);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('사진 파일을 읽을 수 없어요')); };
+      img.src = url;
     });
   }
 
