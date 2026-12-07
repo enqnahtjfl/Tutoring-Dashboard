@@ -1,0 +1,126 @@
+{
+  "_설명": "미리보기 모드 전용 예시예요. 실제 내용은 구글 시트에서 관리해요. (학생에게 가는 정보만 들어 있어요)",
+  "ok": true,
+  "student": "별빛",
+  "examDate": "2026-12-19",
+  "lessonsLeft": 2,
+  "lastConfirm": "2026-12-07",
+  "units": [
+    {
+      "name": "현대시",
+      "steps": [
+        "done",
+        "done",
+        "doing",
+        "todo"
+      ],
+      "memo": "문제 7~10번 남음"
+    },
+    {
+      "name": "고전소설",
+      "steps": [
+        "done",
+        "doing",
+        "todo",
+        "todo"
+      ],
+      "memo": "활동지 끝내고 문제로"
+    },
+    {
+      "name": "독서(과학)",
+      "steps": [
+        "todo",
+        "todo",
+        "todo",
+        "todo"
+      ],
+      "memo": ""
+    },
+    {
+      "name": "문법(음운 변동)",
+      "steps": [
+        "done",
+        "done",
+        "done",
+        "doing"
+      ],
+      "memo": "오답 다시 풀기만 남음"
+    }
+  ],
+  "current": [
+    {
+      "title": "고전소설 활동지 4~6쪽",
+      "unit": "고전소설",
+      "pdf": "",
+      "due": "2026-12-05",
+      "checked": "2026-12-04",
+      "confirmed": "2026-12-05",
+      "comment": "근거 잘 찾았어!"
+    },
+    {
+      "title": "현대시 문제 7~10번",
+      "unit": "현대시",
+      "pdf": "",
+      "due": "2026-12-06",
+      "checked": "2026-12-06",
+      "confirmed": "2026-12-07",
+      "comment": "8번 같이 보자"
+    },
+    {
+      "title": "음운 변동 오답 다시 풀기",
+      "unit": "문법(음운 변동)",
+      "pdf": "",
+      "due": "2026-12-06",
+      "checked": "",
+      "confirmed": "",
+      "comment": ""
+    },
+    {
+      "title": "고전소설 문제 1~5번",
+      "unit": "고전소설",
+      "pdf": "",
+      "due": "2026-12-10",
+      "checked": "2026-12-06",
+      "confirmed": "",
+      "comment": ""
+    },
+    {
+      "title": "독서 과학 지문 읽고 요약",
+      "unit": "독서(과학)",
+      "pdf": "",
+      "due": "2026-12-12",
+      "checked": "",
+      "confirmed": "",
+      "comment": ""
+    }
+  ],
+  "past": [
+    {
+      "title": "현대시 문제 1~6번",
+      "unit": "현대시",
+      "pdf": "",
+      "due": "2026-11-28",
+      "checked": "2026-11-28",
+      "confirmed": "2026-11-29",
+      "comment": "3·5번 같이 보자"
+    },
+    {
+      "title": "음운 변동 활동지",
+      "unit": "문법(음운 변동)",
+      "pdf": "",
+      "due": "2026-11-28",
+      "checked": "",
+      "confirmed": "2026-11-29",
+      "comment": "다음엔 꼭 해 오기!"
+    },
+    {
+      "title": "현대시 활동지 1~3쪽",
+      "unit": "현대시",
+      "pdf": "",
+      "due": "2026-11-21",
+      "checked": "2026-11-20",
+      "confirmed": "2026-11-22",
+      "comment": "꼼꼼하게 잘했어!"
+    }
+  ]
+}

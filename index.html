@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>기말고사 진도판</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Final Exam Overview</p>
+      <h1 id="title">기말고사 진도판</h1>
+      <p id="watch" class="watch" hidden></p>
+    </header>
+    <p id="demo-note" class="note" hidden>미리보기 모드 · 선생님이 Apps Script 주소를 넣으면 실제 내용이 보여요.</p>
+    <p id="status" class="muted">불러오는 중…</p>
+
+    <div id="content" hidden>
+      <!-- 1) 요약 -->
+      <section class="summary" aria-label="요약">
+        <div class="stat">
+          <span class="label">기말까지</span>
+          <strong id="dday" class="big"></strong>
+          <span id="exam-date" class="sub"></span>
+        </div>
+        <div class="stat">
+          <span class="label">전체 진도</span>
+          <strong id="progress" class="big"></strong>
+          <div class="meter"><i id="progress-bar"></i></div>
+        </div>
+        <div class="stat">
+          <span class="label">이번 숙제</span>
+          <strong id="week-count" class="big"></strong>
+          <div class="meter"><i id="week-bar"></i></div>
+        </div>
+      </section>
+
+      <div class="cols">
+        <!-- 2) 진도 -->
+        <section>
+          <div class="sec-head">
+            <h2>시험 범위</h2>
+            <p class="legend">
+              <span class="sw done"></span>완료
+              <span class="sw doing"></span>진행 중
+              <span class="sw todo"></span>아직
+            </p>
+          </div>
+          <div id="units" class="units"></div>
+        </section>
+
+        <!-- 3) 숙제 -->
+        <section>
+          <div class="sec-head">
+            <h2>이번 숙제</h2>
+          </div>
+          <p class="hint">다 풀면 사진을 카톡으로 보내고 체크하세요. 선생님이 확인하면 표시돼요.</p>
+          <ul id="current" class="hw-list"></ul>
+          <p id="hw-msg" class="msg" role="alert"></p>
+
+          <details id="past-box" class="past-box">
+            <summary>지난 숙제</summary>
+            <ul id="past" class="hw-list past"></ul>
+          </details>
+        </section>
+      </div>
+
+      <p id="loaded" class="foot"></p>
+    </div>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
